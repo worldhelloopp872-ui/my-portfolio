@@ -1,113 +1,433 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="google-site-verification"
-    content="h1IZtvaXzC-8NaqyX7LGsftUsGj5DIkQAiIkb4wI5pA" />
+        content="h1IZtvaXzC-8NaqyX7LGsftUsGj5DIkQAiIkb4wI5pA">
 
-    <title>Ayesha Zainab | Portfolio</title>
+    <meta name="description"
+        content="Ayesha Zainab's personal portfolio. IT student and aspiring web developer passionate about technology and programming.">
+
+    <meta name="author" content="Ayesha Zainab">
+
+    <title>Ayesha Zainab | Personal Portfolio</title>
 
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-    rel="stylesheet">
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f8f9fa;
+
+        /* GENERAL */
+
+        :root {
+            --bg: #0b1120;
+            --surface: #111a2e;
+            --card: #17243b;
+            --green: #00e6a0;
+            --text: #ffffff;
+            --muted: #aab5c7;
         }
 
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        section {
+            scroll-margin-top: 80px;
+        }
+
+        /* NAVBAR */
+
         .navbar {
-            background-color: #171717;
+            background: rgba(17, 26, 46, 0.96);
+            backdrop-filter: blur(12px);
+            padding: 17px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
         }
 
         .navbar-brand {
-            color: white;
-            font-weight: bold;
-            font-size: 28px;
-        }
-
-        .navbar-brand span,
-        .section-title span,
-        .hero-content span {
-            color: #0d6efd;
-        }
-
-        .navbar-brand:hover {
+            font-size: 27px;
+            font-weight: 800;
             color: white;
         }
 
-        .nav-link {
-            color: white;
-            margin-left: 15px;
+        .navbar-brand span {
+            color: var(--green);
         }
 
-        .nav-link:hover {
-            color: #0d6efd;
+        .navbar-nav .nav-link {
+            color: #dce3ee;
+            font-size: 14px;
+            margin-left: 22px;
+            transition: 0.3s;
         }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: var(--green);
+        }
+
+        .navbar-toggler {
+            border-color: var(--green);
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        /* HERO */
 
         .hero {
             min-height: 90vh;
             display: flex;
             align-items: center;
-            background-color: #171717;
-            color: white;
-            padding: 60px 0;
+            padding: 100px 0;
+            background:
+                radial-gradient(circle at 85% 40%,
+                rgba(0,230,160,0.09), transparent 30%);
         }
 
-        .hero-content h1 {
-            font-size: 48px;
-            font-weight: bold;
+        .intro {
+            color: var(--green);
+            letter-spacing: 3px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
         }
 
-        .hero-content h2 {
-            color: #0d6efd;
-            margin: 15px 0;
+        .hero h1 {
+            font-size: clamp(36px, 5vw, 58px);
+            font-weight: 800;
+            line-height: 1.2;
         }
 
-        .hero-content p {
-            line-height: 1.8;
+        .hero h1 span,
+        .section-title span {
+            color: var(--green);
+        }
+
+        .hero h2 {
+            color: #cbd5e1;
+            font-size: clamp(20px, 3vw, 28px);
+            margin: 18px 0;
+        }
+
+        .hero-description {
+            color: var(--muted);
+            line-height: 1.9;
+            max-width: 580px;
+        }
+
+        .main-btn {
+            display: inline-block;
+            background: var(--green);
+            color: #071321;
+            padding: 13px 30px;
+            border-radius: 7px;
+            font-weight: 700;
+            transition: 0.3s;
+            border: 2px solid var(--green);
+        }
+
+        .main-btn:hover {
+            background: transparent;
+            color: var(--green);
+            transform: translateY(-4px);
+        }
+
+        .outline-btn {
+            display: inline-block;
+            color: var(--green);
+            border: 2px solid var(--green);
+            padding: 13px 30px;
+            border-radius: 7px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .outline-btn:hover {
+            background: var(--green);
+            color: var(--bg);
+        }
+
+        /* PROFILE IMAGE */
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image-frame {
+            padding: 10px;
+            border: 2px solid var(--green);
+            border-radius: 50%;
+            box-shadow: 0 0 45px rgba(0,230,160,0.15);
         }
 
         .profile-photo {
-            width: 300px;
-            height: 300px;
-            object-fit: cover;
+            width: 330px;
+            height: 330px;
             border-radius: 50%;
-            border: 5px solid #0d6efd;
+            object-fit: cover;
+            object-position: center 20%;
+            display: block;
         }
 
-        .about, .skills, .contact {
-            padding: 80px 0;
+        /* SECTION COMMON */
+
+        .section-padding {
+            padding: 90px 0;
         }
 
         .section-title {
-            font-weight: bold;
-            margin-bottom: 30px;
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 15px;
         }
 
+        .section-subtitle {
+            color: var(--muted);
+            margin-bottom: 45px;
+        }
+
+        /* ABOUT */
+
+        .about {
+            background: var(--surface);
+        }
+
+        .about-text {
+            color: var(--muted);
+            line-height: 2;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .education-box {
+            background: var(--card);
+            border: 1px solid #263752;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 35px;
+            transition: 0.3s;
+        }
+
+        .education-box:hover {
+            border-color: var(--green);
+            transform: translateY(-5px);
+        }
+
+        .education-box i {
+            color: var(--green);
+            font-size: 35px;
+        }
+
+        .education-box h4 {
+            margin-top: 15px;
+            font-size: 20px;
+        }
+
+        .education-box p {
+            color: var(--muted);
+            margin-bottom: 0;
+        }
+
+        /* SKILLS */
+
         .skill-card {
+            background: var(--card);
+            border: 1px solid #263752;
+            border-radius: 13px;
+            padding: 30px 25px;
+            height: 100%;
             transition: 0.3s;
         }
 
         .skill-card:hover {
-            transform: translateY(-8px);
+            transform: translateY(-10px);
+            border-color: var(--green);
+            box-shadow: 0 10px 30px rgba(0,230,160,0.08);
         }
 
-        footer {
-            background-color: #171717;
-            color: white;
-            padding: 20px;
+        .skill-icon {
+            font-size: 42px;
+            color: var(--green);
+            margin-bottom: 18px;
         }
+
+        .skill-card h4 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .skill-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .progress {
+            height: 7px;
+            background: #29364d;
+            margin-top: 20px;
+        }
+
+        .progress-bar {
+            background: var(--green);
+        }
+
+        /* CONTACT */
+
+        .contact {
+            background: var(--surface);
+        }
+
+        .contact-box {
+            max-width: 700px;
+            margin: auto;
+            background: var(--card);
+            padding: 45px 25px;
+            border-radius: 15px;
+            border: 1px solid #263752;
+        }
+
+        .contact-box p {
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .contact-icon {
+            color: var(--green);
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #080e1a;
+            padding: 25px 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        footer span {
+            color: var(--green);
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-up {
+            animation: fadeUp 1s ease forwards;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 991px) {
+
+            .navbar-nav .nav-link {
+                margin-left: 0;
+                padding: 12px 0;
+            }
+
+            .hero {
+                text-align: center;
+                padding: 80px 0;
+            }
+
+            .hero-description {
+                margin: auto;
+            }
+
+            .hero-image {
+                margin-bottom: 40px;
+            }
+
+        }
+
+        @media (max-width: 576px) {
+
+            .profile-photo {
+                width: 245px;
+                height: 245px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .section-title {
+                font-size: 29px;
+            }
+
+            .section-padding {
+                padding: 65px 0;
+            }
+
+        }
+
+        /* REDUCED MOTION ACCESSIBILITY */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
     </style>
+
 </head>
 
 <body>
 
-    <!-- Navbar -->
+    <!-- NAVBAR -->
+
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+
         <div class="container">
 
             <a class="navbar-brand" href="#home">
@@ -116,15 +436,21 @@
 
             <button class="navbar-toggler" type="button"
                 data-bs-toggle="collapse"
-                data-bs-target="#navbarMenu">
+                data-bs-target="#navbarMenu"
+                aria-controls="navbarMenu"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
                 <span class="navbar-toggler-icon"></span>
+
             </button>
 
             <div class="collapse navbar-collapse" id="navbarMenu">
+
                 <ul class="navbar-nav ms-auto">
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#home">Home</a>
+                        <a class="nav-link active" href="#home">Home</a>
                     </li>
 
                     <li class="nav-item">
@@ -140,145 +466,354 @@
                     </li>
 
                 </ul>
+
             </div>
+
         </div>
+
     </nav>
 
 
-    <!-- Hero Section -->
+    <!-- HERO SECTION -->
+
     <section class="hero" id="home">
+
         <div class="container">
+
             <div class="row align-items-center">
 
-                <div class="col-lg-7 hero-content">
-                    <p>HELLO, WELCOME TO MY PORTFOLIO</p>
+                <div class="col-lg-7 order-lg-1 order-2 animate-up">
 
-                    <h1>I'm <span>Ayesha Zainab</span></h1>
+                    <p class="intro">
+                        HELLO, WELCOME TO MY PORTFOLIO
+                    </p>
+
+                    <h1>
+                        I'm <span>Ayesha Zainab</span>
+                    </h1>
 
                     <h2>Aspiring Web Developer</h2>
 
-                    <p>
-                        I am a passionate IT student who loves learning
-                        web development, programming and exploring new
-                        technologies. I enjoy turning creative ideas
-                        into beautiful websites.
+                    <p class="hero-description">
+
+                        I am a passionate Information Technology student
+                        who loves exploring web development, programming
+                        and modern technologies. I enjoy transforming
+                        creative ideas into beautiful and functional
+                        digital experiences.
+
                     </p>
 
-                    <a href="#about" class="btn btn-primary mt-3">
-                        Discover More
-                    </a>
+                    <div class="d-flex flex-wrap gap-3 mt-4 justify-content-center justify-content-lg-start">
+
+                        <a href="#about" class="main-btn">
+                            Explore My Portfolio
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+
+                        <a href="#contact" class="outline-btn">
+                            Contact Me
+                        </a>
+
+                    </div>
+
                 </div>
 
-                <div class="col-lg-5 text-center mt-5 mt-lg-0">
-                    <img src="./profile.jpg.jpeg"
-                         alt="Ayesha Zainab"
-                         class="profile-photo img-fluid">
+
+                <div class="col-lg-5 order-lg-2 order-1 hero-image">
+
+                    <div class="image-frame">
+
+                        <img src="./profile.jpg.jpeg"
+                            alt="Ayesha Zainab profile photo"
+                            class="profile-photo">
+
+                    </div>
+
                 </div>
 
             </div>
+
         </div>
+
     </section>
 
 
-    <!-- About Section -->
-    <section class="about bg-white" id="about">
+    <!-- ABOUT SECTION -->
+
+    <section class="about section-padding" id="about">
+
         <div class="container text-center">
 
             <h2 class="section-title">
                 About <span>Me</span>
             </h2>
 
-            <p class="mx-auto" style="max-width: 750px;">
-                I am a BS Information Technology student passionate
-                about web development and programming. I enjoy creating
-                websites using HTML and CSS and exploring programming
-                with Python. I am always excited to learn new technologies
-                and improve my skills.
+            <p class="section-subtitle">
+                Get to know more about me and my journey.
             </p>
 
-            <div class="mt-4">
-                <h3>My Education</h3>
+            <p class="about-text">
 
-                <p>
-                    Bachelor of Science in Information Technology (BS IT)
-                </p>
+                I am a BS Information Technology student passionate
+                about web development, programming and technology.
+                I enjoy creating websites using HTML, CSS and Bootstrap
+                and exploring programming with Python.
+
+                I believe in continuous learning, improving my abilities
+                and turning my ideas into real-world projects.
+
+            </p>
+
+
+            <div class="row justify-content-center">
+
+                <div class="col-lg-6 col-md-8">
+
+                    <div class="education-box">
+
+                        <i class="bi bi-mortarboard-fill"></i>
+
+                        <h4>My Education</h4>
+
+                        <p>
+                            Bachelor of Science in Information Technology
+                            (BS IT)
+                        </p>
+
+                        <p class="mt-2">
+                            Passionate about learning and growing in technology.
+                        </p>
+
+                    </div>
+
+                </div>
+
             </div>
 
         </div>
+
     </section>
 
 
-    <!-- Skills Section -->
-    <section class="skills" id="skills">
+    <!-- SKILLS SECTION -->
+
+    <section class="skills section-padding" id="skills">
+
         <div class="container text-center">
 
             <h2 class="section-title">
                 My <span>Skills</span>
             </h2>
 
+            <p class="section-subtitle">
+                Technologies and tools I am learning.
+            </p>
+
+
             <div class="row g-4">
 
-                <div class="col-md-4">
-                    <div class="card skill-card shadow h-100 p-4">
-                        <div class="card-body">
-                            <h3 class="text-primary">HTML</h3>
-                            <p>Creating website structures</p>
+                <!-- HTML -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="skill-card">
+
+                        <i class="bi bi-filetype-html skill-icon"></i>
+
+                        <h4>HTML</h4>
+
+                        <p>
+                            Building structured and meaningful
+                            website layouts.
+                        </p>
+
+                        <div class="progress">
+                            <div class="progress-bar"
+                                style="width: 75%"
+                                role="progressbar"
+                                aria-label="HTML learning progress"
+                                aria-valuenow="75"
+                                aria-valuemin="0"
+                                aria-valuemax="100">
+                            </div>
                         </div>
+
                     </div>
+
                 </div>
 
-                <div class="col-md-4">
-                    <div class="card skill-card shadow h-100 p-4">
-                        <div class="card-body">
-                            <h3 class="text-primary">CSS</h3>
-                            <p>Designing beautiful websites</p>
+
+                <!-- CSS -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="skill-card">
+
+                        <i class="bi bi-filetype-css skill-icon"></i>
+
+                        <h4>CSS & Bootstrap</h4>
+
+                        <p>
+                            Designing responsive and attractive
+                            website interfaces.
+                        </p>
+
+                        <div class="progress">
+                            <div class="progress-bar"
+                                style="width: 65%"
+                                role="progressbar"
+                                aria-label="CSS and Bootstrap learning progress"
+                                aria-valuenow="65"
+                                aria-valuemin="0"
+                                aria-valuemax="100">
+                            </div>
                         </div>
+
                     </div>
+
                 </div>
 
-                <div class="col-md-4">
-                    <div class="card skill-card shadow h-100 p-4">
-                        <div class="card-body">
-                            <h3 class="text-primary">Python</h3>
-                            <p>Learning programming logic</p>
+
+                <!-- PYTHON -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="skill-card">
+
+                        <i class="bi bi-code-slash skill-icon"></i>
+
+                        <h4>Python</h4>
+
+                        <p>
+                            Learning programming logic and
+                            problem-solving techniques.
+                        </p>
+
+                        <div class="progress">
+                            <div class="progress-bar"
+                                style="width: 55%"
+                                role="progressbar"
+                                aria-label="Python learning progress"
+                                aria-valuenow="55"
+                                aria-valuemin="0"
+                                aria-valuemax="100">
+                            </div>
                         </div>
+
                     </div>
+
                 </div>
+
 
             </div>
+
+            <p class="text-secondary mt-4 small">
+                Skill indicators represent personal learning progress,
+                not professional certification.
+            </p>
+
         </div>
+
     </section>
 
 
-    <!-- Contact Section -->
-    <section class="contact bg-white text-center" id="contact">
-        <div class="container">
+    <!-- CONTACT SECTION -->
+
+    <section class="contact section-padding" id="contact">
+
+        <div class="container text-center">
 
             <h2 class="section-title">
                 Contact <span>Me</span>
             </h2>
 
-            <p>Thank you for visiting my portfolio!</p>
+            <p class="section-subtitle">
+                Have a question or want to connect? Let's talk!
+            </p>
 
-            <p>Let's connect and learn together.</p>
+
+            <div class="contact-box">
+
+                <i class="bi bi-envelope-heart contact-icon"></i>
+
+                <h3>Let's Connect</h3>
+
+                <p class="mt-3 mb-4">
+
+                    Thank you for visiting my portfolio.
+                    I am always excited to connect with people,
+                    share ideas and explore new opportunities.
+
+                </p>
+
+                <!-- Replace with your actual email -->
+
+                <a href="mailto:your-email@example.com"
+                    class="main-btn">
+
+                    <i class="bi bi-envelope"></i>
+                    Send Me an Email
+
+                </a>
+
+            </div>
 
         </div>
+
     </section>
 
 
-    <!-- Footer -->
+    <!-- FOOTER -->
+
     <footer class="text-center">
+
         <div class="container">
+
             <p class="mb-0">
-                © 2026 Ayesha Zainab. All Rights Reserved.
+
+                © 2026 <span>Ayesha Zainab</span>.
+                All Rights Reserved.
+
             </p>
+
+            <p class="mb-0 mt-2">
+                Designed with passion and creativity.
+            </p>
+
         </div>
+
     </footer>
 
 
-    <!-- Bootstrap JavaScript -->
+    <!-- BOOTSTRAP JAVASCRIPT -->
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
     </script>
 
+
+    <!-- NAVBAR AUTO CLOSE ON MOBILE -->
+
+    <script>
+
+        document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+
+            link.addEventListener('click', () => {
+
+                const menu = document.getElementById('navbarMenu');
+
+                const collapse = bootstrap.Collapse.getInstance(menu);
+
+                if (collapse) {
+                    collapse.hide();
+                }
+
+            });
+
+        });
+
+    </script>
+
 </body>
+
 </html>
