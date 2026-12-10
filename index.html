@@ -1,100 +1,284 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta name="google-site-verification" content="h1IZtvaXzC-8NaqyX7LGsftUsGj5DIkQAiIkb4wI5pA" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="google-site-verification"
+    content="h1IZtvaXzC-8NaqyX7LGsftUsGj5DIkQAiIkb4wI5pA" />
+
     <title>Ayesha Zainab | Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .navbar {
+            background-color: #171717;
+        }
+
+        .navbar-brand {
+            color: white;
+            font-weight: bold;
+            font-size: 28px;
+        }
+
+        .navbar-brand span,
+        .section-title span,
+        .hero-content span {
+            color: #0d6efd;
+        }
+
+        .navbar-brand:hover {
+            color: white;
+        }
+
+        .nav-link {
+            color: white;
+            margin-left: 15px;
+        }
+
+        .nav-link:hover {
+            color: #0d6efd;
+        }
+
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            background-color: #171717;
+            color: white;
+            padding: 60px 0;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            font-weight: bold;
+        }
+
+        .hero-content h2 {
+            color: #0d6efd;
+            margin: 15px 0;
+        }
+
+        .hero-content p {
+            line-height: 1.8;
+        }
+
+        .profile-photo {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid #0d6efd;
+        }
+
+        .about, .skills, .contact {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .skill-card {
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+        }
+
+        footer {
+            background-color: #171717;
+            color: white;
+            padding: 20px;
+        }
+    </style>
 </head>
+
 <body>
 
-    <header>
-        <nav class="navbar">
-            <h2 class="logo">Ayesha<span>.</span></h2>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
 
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+            <a class="navbar-brand" href="#home">
+                Ayesha<span>.</span>
+            </a>
 
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">Skills</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Hero Section -->
     <section class="hero" id="home">
+        <div class="container">
+            <div class="row align-items-center">
 
-        <div class="hero-content">
-            <p class="intro">HELLO, WELCOME TO MY PORTFOLIO</p>
+                <div class="col-lg-7 hero-content">
+                    <p>HELLO, WELCOME TO MY PORTFOLIO</p>
 
-            <h1>I'm <span>Ayesha Zainab</span></h1>
+                    <h1>I'm <span>Ayesha Zainab</span></h1>
 
-            <h2>Aspiring Web Developer</h2>
+                    <h2>Aspiring Web Developer</h2>
 
-            <p class="description">
-                I am a passionate IT student who loves learning
-                web development, programming and exploring new technologies.
-                I enjoy turning creative ideas into beautiful websites.
+                    <p>
+                        I am a passionate IT student who loves learning
+                        web development, programming and exploring new
+                        technologies. I enjoy turning creative ideas
+                        into beautiful websites.
+                    </p>
+
+                    <a href="#about" class="btn btn-primary mt-3">
+                        Discover More
+                    </a>
+                </div>
+
+                <div class="col-lg-5 text-center mt-5 mt-lg-0">
+                    <img src="./profile.jpg.jpeg"
+                         alt="Ayesha Zainab"
+                         class="profile-photo img-fluid">
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- About Section -->
+    <section class="about bg-white" id="about">
+        <div class="container text-center">
+
+            <h2 class="section-title">
+                About <span>Me</span>
+            </h2>
+
+            <p class="mx-auto" style="max-width: 750px;">
+                I am a BS Information Technology student passionate
+                about web development and programming. I enjoy creating
+                websites using HTML and CSS and exploring programming
+                with Python. I am always excited to learn new technologies
+                and improve my skills.
             </p>
 
-            <a href="#about" class="btn">Discover More</a>
-        </div>
+            <div class="mt-4">
+                <h3>My Education</h3>
 
-        <div class="hero-image">
-            <img src="./profile.jpg.jpeg"
-                 alt="Ayesha Zainab"
-                 class="profile-photo">
-        </div>
+                <p>
+                    Bachelor of Science in Information Technology (BS IT)
+                </p>
+            </div>
 
-    </section>
-
-    <section class="about" id="about">
-        <h2>About <span>Me</span></h2>
-
-        <p>
-            I am a BS Information Technology student passionate about
-            web development and programming. I enjoy creating websites
-            using HTML and CSS and exploring programming with Python.
-            I am always excited to learn new technologies and improve my skills.
-        </p>
-
-        <div class="education">
-            <h3>My Education</h3>
-            <p>Bachelor of Science in Information Technology (BS IT)</p>
         </div>
     </section>
 
+
+    <!-- Skills Section -->
     <section class="skills" id="skills">
-        <h2>My <span>Skills</span></h2>
+        <div class="container text-center">
 
-        <div class="skill-container">
-            <div class="skill-card">
-                <h3>HTML</h3>
-                <p>Creating website structures</p>
-            </div>
+            <h2 class="section-title">
+                My <span>Skills</span>
+            </h2>
 
-            <div class="skill-card">
-                <h3>CSS</h3>
-                <p>Designing beautiful websites</p>
-            </div>
+            <div class="row g-4">
 
-            <div class="skill-card">
-                <h3>Python</h3>
-                <p>Learning programming logic</p>
+                <div class="col-md-4">
+                    <div class="card skill-card shadow h-100 p-4">
+                        <div class="card-body">
+                            <h3 class="text-primary">HTML</h3>
+                            <p>Creating website structures</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card skill-card shadow h-100 p-4">
+                        <div class="card-body">
+                            <h3 class="text-primary">CSS</h3>
+                            <p>Designing beautiful websites</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card skill-card shadow h-100 p-4">
+                        <div class="card-body">
+                            <h3 class="text-primary">Python</h3>
+                            <p>Learning programming logic</p>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
 
-    <section class="contact" id="contact">
-        <h2>Contact <span>Me</span></h2>
-        <p>Thank you for visiting my portfolio!</p>
-        <p>Let's connect and learn together.</p>
+
+    <!-- Contact Section -->
+    <section class="contact bg-white text-center" id="contact">
+        <div class="container">
+
+            <h2 class="section-title">
+                Contact <span>Me</span>
+            </h2>
+
+            <p>Thank you for visiting my portfolio!</p>
+
+            <p>Let's connect and learn together.</p>
+
+        </div>
     </section>
 
-    <footer>
-        <p>© 2026 Ayesha Zainab. All Rights Reserved.</p>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <p class="mb-0">
+                © 2026 Ayesha Zainab. All Rights Reserved.
+            </p>
+        </div>
     </footer>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
 
 </body>
 </html>
